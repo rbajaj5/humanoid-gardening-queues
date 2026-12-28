@@ -3,6 +3,19 @@
 **GPU-physics experiments in queue-aware coordination: remembering a task is not
 the same as having authority to execute it.**
 
+### Command integrity: two planners, one physical budget
+
+A retry can reuse a command ID. Two planners can instead produce different
+IDs for the same job. With a shared snapshot, ID checks alone delivered
+**120 ml per pot** against a 60 ml target. Reserving the dose before execution
+kept each pot at **60 ml** in both simulated seeds. During the observation outage
+that controller left two pots unserved. The ledger assumes a shared authority;
+it does not authenticate senders.
+
+[Reservation logic](memory_study/protocol.py) ·
+[Replay and freshness tests](memory_study/test_protocol.py) ·
+[Compare with drone pad ownership](https://github.com/rbajaj5/delay-aware-runtime-assurance-lab/tree/main/case_studies/command_integrity)
+
 ## New: Engineering Memory and Physical Actions
 
 [![Watch the narrated Chinese engineering lesson](memory_study/lesson/output/preview_2.jpg)](https://github.com/rbajaj5/humanoid-gardening-queues/releases/download/engineering-memory-narrated-2026-10-27/engineering_memory_narrated.mp4)
